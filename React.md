@@ -79,8 +79,8 @@ import App from './App';
 ReactDOM.render(<App />, document.getElementById('root'));
 ```
 hint on how `index.js` and `index.html` connect to each other.
-```
-// public/index.html
+```html
+<!-- public/index.html -->
 <!DOCTYPE html>
 <html lang="en">
   <head>
