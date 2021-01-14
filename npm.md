@@ -1,3 +1,12 @@
+```
+npm init
+npm install <package_name>  //inserts dependency in package.json
+npm install                 //install dependencies creating /node_modules folder
+npm test
+```
+
+***
+
 The `package.json` file tells you (and `npm`) everything about what packages are required for a specific JavaScript application, listing out each package name.
 
 When we run the command `npm install` in a directory where a `package.json` file is present, `npm` reads the names of each dependency from the `package.json` file and downloads the packages from npmjs.com, where they are hosted. It then begins installing those packages - BUT! those packages also have their own `package.json` with their own dependencies! npm must also get those packages, and if those packages have any dependencies, get them as well. So on and so on. This is what we refer to as a **dependency tree**.
