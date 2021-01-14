@@ -99,3 +99,21 @@ hint on how `index.js` and `index.html` connect to each other.
 ```
 
 Using this structure, a lot of set-up is abstracted away. We do not need to deal with writing the HTML document or connecting it with JavaScript, as it is always the boiler plate code with `index.html`, `index.js`, and `App.js`.
+
+### Fetch error handling
+BEtter way to get humanly writte nerror back from APIs.
+```
+fetch("/api/foo")
+  .then( response => {
+    if (!response.ok) { throw response }
+    return response.json()  //we only get here if there is no error
+  })
+  .then( json => {
+    this.props.dispatch(doSomethingWithResult(json)) 
+  })
+  .catch( err => {
+    err.text().then( errorMessage => {
+      this.props.dispatch(displayTheError(errorMessage))
+    })
+  })
+```
