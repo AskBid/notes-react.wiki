@@ -1,8 +1,8 @@
 ```bash
-npm init
-npm install <package_name>  #inserts dependency in package.json
-npm install                 #install dependencies creating /node_modules folder
-npm test
+$ npm init
+$ npm install <package_name>  #inserts dependency in package.json
+$ npm install                 #install dependencies creating /node_modules folder
+$ npm test
 ```
 
 ***
