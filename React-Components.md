@@ -30,6 +30,8 @@ While the code inside the `return()` statement looks like simple `HTML`, it's ac
 
 Once we have our components in hand, it's time to actually use them.
 
+<br>
+
 ### Step 2: use the components
 
 Now that we have these components written, all we need to do is make sure some other component is making use of them in its render method. Every React application has some top level component. Very often, this top level component is simply called App.
