@@ -60,3 +60,108 @@ x
 
 </div>
 ```
+
+<br>
+
+### Example
+
+```js
+//index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import App from './App';
+
+ReactDOM.render(<App />, document.getElementById('root'));
+
+
+//App.js
+import React, { Component } from 'react';
+import BlogPost from './BlogPost.js'
+import ColorBox from './ColorBox.js'
+
+class App extends Component {
+  
+  render() {
+    return (
+      <div id="app">
+          <BlogPost />
+          <div id="seperator"></div>
+          <div className="wrapper">
+            <ColorBox opacity={1} />
+          </div>
+      </div>
+    )
+  }
+}
+
+export default App;
+
+
+//BlogPost.js
+import React, { Component } from 'react';
+import Comment from './Comment'
+
+export default class BlogPost extends Component {
+  render() {
+    
+    const comments = [
+      "When we speak we are afraid.. - Audrey Lorde", 
+      "I am no longer accepting... - Angela Davis",
+      "If you don't understand, ask ... - Chimamanda Ngozi Adichie"
+    ]
+    
+    return (
+      <div id="blog-post" className="wrapper">
+        Just like moons and like suns,<br/>
+        With the certainty of tides...<br/>
+        -Maya Angelou<br/>
+
+        
+        <Comment commentText={comments[0]} />
+        <Comment commentText={comments[1]} />
+        <Comment commentText={comments[2]} />
+        
+      </div>
+    );
+  }
+}
+
+
+//Comment.js
+import React, { Component } from 'react';
+
+export default class Comment extends Component {
+
+  render() {
+    return (
+      <div className='comment'>
+        {this.props.commentText}
+      </div>
+    )
+  }
+
+}
+
+
+//ColorBox.js
+import React, { Component } from 'react';
+
+export default class ColorBox extends Component {
+
+  state = {
+    todos: [
+      
+    ]
+  }
+
+  render() {
+    return (
+      <div className="color-box" style={{opacity: this.props.opacity}}>
+        {this.props.opacity >= 0.2 ? <ColorBox opacity={this.props.opacity - 0.1} /> : null}
+      </div>
+    )
+  }
+
+}
+```
