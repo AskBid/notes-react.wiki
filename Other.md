@@ -2,7 +2,7 @@
 ### Fetch error handling
 
 Better way to get humanly writte nerror back from APIs.
-```
+```js
 fetch("/api/foo")
   .then( response => {
     if (!response.ok) { throw response }
