@@ -63,7 +63,7 @@ x
 
 <br>
 
-### Example
+### Example - [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 
 ```js
 //index.js
@@ -167,7 +167,7 @@ export default class ColorBox extends Component {
 ```
 <br>
 
-### Example 2 - Passing in `.props`
+### Example 2 - Passing in `.props` - [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 
 ```js
 const title = "Mad Max"
@@ -191,7 +191,7 @@ class MovieCard extends React.Component {
 
 <br>
 
-### Default Values
+### Default Values - [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 
 ```
 class MovieCard extends React.Component {
