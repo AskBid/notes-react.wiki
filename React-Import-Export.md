@@ -103,5 +103,171 @@ Using this structure, a lot of set-up is abstracted away. We do not need to deal
 <br>
 
 ### Import Export
-
 import and export enable us to use code from one file in other locations across our projects
+
+#### default export
+can only be used once per file
+```
+// src/houses/HagridsHouse.js
+import React from 'react';
+
+function whoseHouse() {
+	console.log(`HAGRID'S HOUSE!`);
+}
+
+export default whoseHouse;
+
+// src/Hogwarts.js
+import whoseHouse from './HagridsHouse.js'
+import ReactDOM from 'react-dom'
+
+render() {
+  return (
+    whoseHouse()
+    // > `HAGRID'S HOUSE!`,
+    document.getElementById('root')
+  )
+}
+```
+
+If we can export default functions, we can export default components! like so...
+```
+// src/houses/Hufflepuff.js
+import React from 'react';
+
+export default class Hufflepuff extends React.Component {
+	render() {
+		return <div>NOBODY CARES ABOUT US</div>;
+	}
+}
+
+// src/Hogwarts.js
+import React from 'react';
+import HooflePoof from './houses/Hufflepuff.js';
+
+export default class Hogwarts extends React.Component {
+	render() {
+		return (
+			<div>
+				<HooflePoof />
+				//> Will render `NOBODY CARES ABOUT US`, even though we renamed `Hufflepuff`
+				// to `HooflePoof`
+			</div>
+		);
+	}
+}
+```
+You will commonly see a slightly different way of writing this:
+```
+// src/Hogwarts.js
+import React from 'react'
+import HooflePoof from './houses/Hufflepuff.js'
+
+class Hogwarts extends React.Component{
+  ...
+}
+
+export default Hogwarts
+```
+
+#### named export
+With named exports, we can export multiple pieces of code from within a module, allowing us to call on them explicitly when we import.
+
+```
+// src/houses/Gryffindor.js
+export function colors() {
+	console.log('Scarlet and Gold');
+}
+
+function values() {
+	console.log('Courage, Bravery, Nerve and Chivalry');
+}
+
+export function gryffMascot() {
+	console.log('The Lion');
+}
+
+
+// src/Hogwarts.js
+import * from './houses/Gryffindor.js'
+
+colors()
+// > 'Scarlet and Gold'
+
+gryffMascot()
+// > 'The Lion'
+
+values()
+// > ReferenceError: values is not defined
+```
+
+We can also move named exports to the bottom of a file:
+```
+// src/houses/Gryffindor.js
+function colors() {
+  console.log("Scarlet and Gold")
+}
+
+function values() {
+  console.log("Courage, Bravery, Nerve and Chivalry")
+}
+
+function gryffMascot() {
+  console.log("The Lion")
+}
+
+export {
+  colors,
+  gryffMascot
+}
+```
+
+`import { function() }` from allows us to grab a specific function by name.
+```
+// src/Hogwarts.js
+import { colors } from './houses/Gryffindor.js';
+import { gryffMascot } from './houses/Gryffindor.js';
+
+colors();
+// > 'Scarlet and Gold'
+
+gryffMascot();
+// > 'The Lion'
+```
+...or rename it inside of our import statement:
+```
+// src/Hogwarts.js
+import { colors } from './houses/Gryffindor.js';
+import { gryffMascot as mascot } from './houses/Gryffindor.js';
+
+colors();
+// > 'Scarlet and Gold'
+
+mascot();
+// > 'The Lion'
+```
+
+Importing Node Modules
+```
+// src/Hogwarts.js
+
+import React from 'react';
+import Gryffindor from './houses/Gryffindor';
+import Ravenclaw from './houses/Ravenclaw';
+import Hufflepuff from './houses/Hufflepuff';
+import Slytherin from './houses/Slytherin';
+
+export default class Hogwarts extends React.Component {
+	render() {
+		return (
+			<div>
+				<Gryffindor />
+				<Ravenclaw />
+				<Hufflepuff />
+				<Slytherin />
+			</div>
+		);
+	}
+}
+```
+Take a look at the first line of code in this file: import React from 'react'. Here, we are referencing the React library's default export. The React library is located inside of the node_modules directory, a specific folder in many Node projects that holds packages of third-party code.
