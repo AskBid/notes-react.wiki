@@ -169,7 +169,7 @@ export default class ColorBox extends Component {
 
 ### Example 2 - Passing in `.props`
 
-```
+```js
 const title = "Mad Max"
 const posterURL = "http://image.tmdb.org/t/p/w342/kqjL17yufvn9OVLyXYpvtyrFfak.jpg"
 const genresArr = ["Action", "Adventure", "Science Fiction", "Thriller"]
@@ -188,3 +188,27 @@ class MovieCard extends React.Component {
   }
 }
 ```
+
+<br>
+
+### Default Values
+
+```
+class MovieCard extends React.Component {
+  render() {
+    return (
+      <div className="movie-card">
+        <img src={this.props.posterSrc} alt={this.props.title} />
+        <h2>{this.props.title}</h2>
+        <small>{this.props.genres.join(', ')}</small>
+      </div>
+    )
+  }
+}
+
+MovieCard.defaultProps = {
+  posterSrc: 'http://i.imgur.com/bJw8ndW.png'
+}
+```
+Now, whenever we omit the posterSrc prop, or if it's undefined, the MovieCard component will use this default prop instead.
+This is more ideal than dealing with missing data say for instance in the parent component. We isolate responsibilities, the code is more organised.
