@@ -202,7 +202,7 @@ class MovieCard extends React.Component {
 ### Default Values
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
 
-```
+```js
 class MovieCard extends React.Component {
   render() {
     return (
