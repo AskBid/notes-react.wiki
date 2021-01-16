@@ -107,7 +107,7 @@ import and export enable us to use code from one file in other locations across 
 
 #### default export
 can only be used once per file
-```
+```js
 // src/houses/HagridsHouse.js
 import React from 'react';
 
@@ -131,7 +131,7 @@ render() {
 ```
 
 If we can export default functions, we can export default components! like so...
-```
+```js
 // src/houses/Hufflepuff.js
 import React from 'react';
 
@@ -158,7 +158,7 @@ export default class Hogwarts extends React.Component {
 }
 ```
 You will commonly see a slightly different way of writing this:
-```
+```js
 // src/Hogwarts.js
 import React from 'react'
 import HooflePoof from './houses/Hufflepuff.js'
@@ -173,7 +173,7 @@ export default Hogwarts
 #### named export
 With named exports, we can export multiple pieces of code from within a module, allowing us to call on them explicitly when we import.
 
-```
+```js
 // src/houses/Gryffindor.js
 export function colors() {
 	console.log('Scarlet and Gold');
@@ -202,7 +202,7 @@ values()
 ```
 
 We can also move named exports to the bottom of a file:
-```
+```js
 // src/houses/Gryffindor.js
 function colors() {
   console.log("Scarlet and Gold")
@@ -223,7 +223,7 @@ export {
 ```
 
 `import { function() }` from allows us to grab a specific function by name.
-```
+```js
 // src/Hogwarts.js
 import { colors } from './houses/Gryffindor.js';
 import { gryffMascot } from './houses/Gryffindor.js';
@@ -235,7 +235,7 @@ gryffMascot();
 // > 'The Lion'
 ```
 ...or rename it inside of our import statement:
-```
+```js
 // src/Hogwarts.js
 import { colors } from './houses/Gryffindor.js';
 import { gryffMascot as mascot } from './houses/Gryffindor.js';
@@ -248,7 +248,7 @@ mascot();
 ```
 
 Importing Node Modules
-```
+```js
 // src/Hogwarts.js
 
 import React from 'react';
