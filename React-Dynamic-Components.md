@@ -1,5 +1,7 @@
 - [`.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#props)
-- [`.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#Example)
+- [Example 1](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#Example)
+- [Example 2 - Passing in `.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#example-2---passing-in-props)
+- [Default Values](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#default-values)
 
 ### `.props`
 One more thing about props: they can be any data type! In our example, we pass a string as a prop. But we can pass a number, boolean, object, function, etc.
@@ -172,7 +174,7 @@ export default class ColorBox extends Component {
 <br>
 
 ### Example 2 - Passing in `.props`
-#####[up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 
 ```js
 const title = "Mad Max"
@@ -197,7 +199,7 @@ class MovieCard extends React.Component {
 <br>
 
 ### Default Values
-#####[up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 
 ```
 class MovieCard extends React.Component {
