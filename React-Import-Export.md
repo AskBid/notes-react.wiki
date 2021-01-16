@@ -99,3 +99,9 @@ hint on how `index.js` and `index.html` connect to each other.
 ```
 
 Using this structure, a lot of set-up is abstracted away. We do not need to deal with writing the HTML document or connecting it with JavaScript, as it is always the boiler plate code with `index.html`, `index.js`, and `App.js`.
+
+<br>
+
+### Import Export
+
+import and export enable us to use code from one file in other locations across our projects
