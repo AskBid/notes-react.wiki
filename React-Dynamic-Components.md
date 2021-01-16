@@ -4,6 +4,7 @@
 - [Example 2 - Passing in `.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#example-2---passing-in-props)
 - [Default Values](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#default-values)
 - [Functions in JSX](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#functions-in-jsx)
+- [Input Multiple `.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#Input-Multiple-props)
 
 ### `.props`
 One more thing about props: they can be any data type! In our example, we pass a string as a prop. But we can pass a number, boolean, object, function, etc.
@@ -232,7 +233,7 @@ This is more ideal than dealing with missing data say for instance in the parent
 A function called in JSX must be wrapped in curly braces and must return a single JSX element. That single JSX element, however, can contain other elements. So, for instance, the component below renders valid JSX [1].
 There is an important exception to this: it is possible to return multiple JSX elements in an array. So instead of having to wrap the li elements above in a ul element, we could write [2].
 because we can return arrays, we can use .map to map over data and return an array of elements [3].
-```
+```js
 import React from 'react';
 
 class App extends React.Component {
@@ -270,3 +271,36 @@ class App extends React.Component {
 
 export default App;
 ```
+<br>
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
+### Input Multiple `.props`
+```
+const movieData = [
+  {
+    title: 'Choux and Maru go to Istanbul',
+    IMDBRating: 3,
+    genres: ['cats', 'adventure', 'romance'],
+    poster: 'choux-maru-istanbul'
+  },
+  {
+    title: 'Choux and Maru',
+    IMDBRating: 4,
+    genres: ['cats', 'drama', 'romance'],
+    poster: 'choux-maru-part-1'
+  }]
+
+export default class MovieShowcase extends Component {
+
+  generateMovieCards = () => movieData.map(obj => {return <MovieCard {...obj} />})
+
+  render() {
+    return (
+      <div id="movie-showcase">
+        {this.generateMovieCards()}
+      </div>
+    )
+  }
+}
+```
+
