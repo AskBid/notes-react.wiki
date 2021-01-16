@@ -165,3 +165,26 @@ export default class ColorBox extends Component {
 
 }
 ```
+<br>
+
+### Example 2 - Passing in `.props`
+
+```
+const title = "Mad Max"
+const posterURL = "http://image.tmdb.org/t/p/w342/kqjL17yufvn9OVLyXYpvtyrFfak.jpg"
+const genresArr = ["Action", "Adventure", "Science Fiction", "Thriller"]
+
+<MovieCard title={title} posterSrc={posterURL} genres={genresArr} />
+
+class MovieCard extends React.Component {
+  render() {
+    return (
+      <div className="movie-card">
+        <img src={this.props.posterSrc} alt={this.props.title} />
+        <h2>{this.props.title}</h2>
+        <small>{this.props.genres.join(', ')}</small>
+      </div>
+    )
+  }
+}
+```
