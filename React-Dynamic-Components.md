@@ -3,6 +3,7 @@
 - [Example 1](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#Example)
 - [Example 2 - Passing in `.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#example-2---passing-in-props)
 - [Default Values](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#default-values)
+- [Functions in JSX](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#functions-in-jsx)
 
 ### `.props`
 One more thing about props: they can be any data type! In our example, we pass a string as a prop. But we can pass a number, boolean, object, function, etc.
@@ -199,8 +200,9 @@ class MovieCard extends React.Component {
 
 <br>
 
-### Default Values
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
+### Default Values
+
 
 ```js
 class MovieCard extends React.Component {
@@ -221,3 +223,50 @@ MovieCard.defaultProps = {
 ```
 Now, whenever we omit the posterSrc prop, or if it's undefined, the MovieCard component will use this default prop instead.
 This is more ideal than dealing with missing data say for instance in the parent component. We isolate responsibilities, the code is more organised.
+
+<br>
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
+### Functions in JSX
+
+A function called in JSX must be wrapped in curly braces and must return a single JSX element. That single JSX element, however, can contain other elements. So, for instance, the component below renders valid JSX [1].
+There is an important exception to this: it is possible to return multiple JSX elements in an array. So instead of having to wrap the li elements above in a ul element, we could write [2].
+because we can return arrays, we can use .map to map over data and return an array of elements [3].
+```
+import React from 'react';
+
+class App extends React.Component {
+  //[1]
+  generateInnerJSX = () => {
+    return (
+      <ul>
+        <li>Hello</li>
+        <li>Goodbye</li>
+      </ul>
+    )
+  }
+
+  //[2]
+  generateInnerJSX = () => {
+    return [
+      <li>Hello</li>,
+      <li>Goodbye</li>
+    ]
+  }
+
+  //[3]
+  generateInnerJSX = () => {
+    return LIST.map(item => <li>{item}<li>)
+  }
+
+  render() {
+    return (
+      <div>
+        {this.generateInnerJSX()}
+      </div>
+    )
+  }
+}
+
+export default App;
+```
