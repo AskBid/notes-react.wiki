@@ -276,6 +276,7 @@ export default App;
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
 ### Input Multiple `.props`
 ```js
+//MovieShowcase.js
 const movieData = [
   {
     title: 'Choux and Maru go to Istanbul',
@@ -301,6 +302,86 @@ export default class MovieShowcase extends Component {
       </div>
     )
   }
+}
+
+//MovieCard.js
+import ttm from '../assets/poster-imgs/the-trash-man.png'
+import defaultPoster from '../assets/poster-imgs/default.png'
+
+import React, { Component } from 'react';
+import CardFront from './CardFront.js';
+import CardBack from './CardBack.js';
+
+const posterMap = {
+  'the-trash-man': ttm,
+  'default': defaultPoster
+}
+
+export default class MovieCard extends Component {
+  render() {
+    return (
+      <div className="movie-card">
+        <CardFront poster={posterMap[this.props.poster]} />
+        <CardBack
+          title={this.props.title}
+          IMDBRating={this.props.IMDBRating}
+          genres={this.props.genres}
+        />
+      </div>
+    );
+  }
+}
+
+MovieCard.defaultProps = {
+  title: 'Unknown',
+  IMDBRating: null,
+  genres: ['No Genre(s) Found'],
+  poster: 'default'
+}
+
+//CardFront.js
+import React, { Component } from 'react';
+
+export default class CardFront extends Component {
+
+  render() {
+    return (
+      <div className="card-front" style={{backgroundImage: `url(${this.props.poster})`}}>
+      </div>
+    )
+  }
+}
+
+//CardBack.js
+import React, { Component } from 'react';
+import zero from '../assets/stars/0-stars.png';
+import one from '../assets/stars/1-stars.png';
+import two from '../assets/stars/2-stars.png';
+import three from '../assets/stars/3-stars.png';
+import four from '../assets/stars/4-stars.png';
+import five from '../assets/stars/5-stars.png';
+
+const imgMapper = { 0: zero, 1: one, 2: two, 3: three, 4: four, 5: five };
+
+export default class CardBack extends Component {
+	generateRatingElement = () => {
+		if (this.props.IMDBRating !== null) {
+			return <img src={imgMapper[this.props.IMDBRating]} alt="" />;
+		}
+		return <h4>No Rating Found</h4>;
+	};
+
+	render() {
+		return (
+			<div className="card-back">
+				<h3 className="title">{this.props.title}</h3>
+				<span />
+				{this.generateRatingElement()}
+				<span />
+				<h5 className="genres">{this.props.genres.join(', ')}</h5>
+			</div>
+		);
+	}
 }
 ```
 
