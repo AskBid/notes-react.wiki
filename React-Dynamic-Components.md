@@ -275,7 +275,7 @@ export default App;
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#index)
 ### Input Multiple `.props`
-```
+```js
 const movieData = [
   {
     title: 'Choux and Maru go to Istanbul',
