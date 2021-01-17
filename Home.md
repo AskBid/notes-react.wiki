@@ -6,7 +6,7 @@
 - ### [React Components](https://github.com/AskBid/notes-react/wiki/React-Components)
 > - [Step 1: write the components](https://github.com/AskBid/notes-react/wiki/React-Components#step-1-write-the-components)
 > - [Step 2: use the components](https://github.com/AskBid/notes-react/wiki/React-Components#step-2-use-the-components)
-- ### [](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
+- ### [React Dynamic Components](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components)
 > - [`.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#props)
 > - [Example 1](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#Example)
 > - [Example 2 - Passing in `.props`](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#example-2---passing-in-props)
