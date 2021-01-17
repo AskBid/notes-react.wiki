@@ -114,7 +114,7 @@ class App extends Component {
 //=> after setState: 0)
 // <div>1</div>
 ```
-"After setState:" should have given "1" instead returned "0". Because of asyncronicity.
+"After setState:" should have given `1` instead returned `0`. Because of asyncronicity.
 While component state is a very powerful feature, it should be used as sparingly as possible. 
 State adds (sometimes unnecessary) complexity and can be very easy to lose track of. The more state we introduce in our application, the harder it will be to keep track of all of the changes in our data. 
 Remember: **state is for values that are expected to change during the components life**.
