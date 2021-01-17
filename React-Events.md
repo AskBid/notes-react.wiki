@@ -47,7 +47,7 @@ handleMouseMove = (event) => {
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 ### State
-`props` are dificult to change without recreating the component passing from the Parent giving the props again. For this reason for changing features in the componenet we use `this.state`.
+`props` are dificult to change without recreating the component passing from the Parent giving the props again. For this reason for changing features in the componenet we use `this.state`. State is for values that are expected to change.
 ```js
 class MyComp extends React.Component {
  
