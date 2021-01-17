@@ -33,4 +33,9 @@ render() {
   }
 ```
 
-
+Handling mouse coordinates with `onMouseMove`
+```js
+handleMouseMove = (event) => {
+    drawChromeBoiAtCoords(event.clientX, event.clientY);
+  }
+```
