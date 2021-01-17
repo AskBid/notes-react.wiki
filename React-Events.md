@@ -1,3 +1,8 @@
+###### index
+- [Intro](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#intro)
+
+### Intro
+
 React makes use of basic HTML events by wrapping them in something called `SyntheticEvents`.
 This wrapper allows React to make sure events are handled the same way across all browsers by a consistent API.
 ```js
@@ -26,7 +31,7 @@ render() {
         onClick={() => {toggleCycling()}}
         onKeyDown={this.handleKeyDown}
         width='900'
-        height='600'
+        height='600
         tabIndex="0">
       </canvas>
     )
@@ -39,3 +44,6 @@ handleMouseMove = (event) => {
     drawChromeBoiAtCoords(event.clientX, event.clientY);
   }
 ```
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
+### State
