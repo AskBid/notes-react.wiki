@@ -47,3 +47,74 @@ handleMouseMove = (event) => {
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 ### State
+`props` are dificult to change without recreating the component passing from the Parent giving the props again. For this reason for changing features in the componenet we use `this.state`.
+```js
+class MyComp extends React.Component {
+ 
+  // we use the constructor to set the INITIAL STATE
+  constructor() {
+    super()
+    this.state = {
+      count: 0
+    }
+  }
+
+  // our increment method makes use of the 'setState' method, which is what we use to alter state
+  increment = () => {
+    const newCount = this.state.count + 1
+    this.setState({
+      count: newCount
+    })
+  }
+
+  render() {
+    return (
+      <div onClick={this.increment}>
+        {this.state.count}
+      </div>
+    )
+  }
+}
+```
+We set initial state in the constructor because it runs first for React Component Lifecycle reasons.
+
+#### `setState()`
+`setState()` sets state asynchronously.
+```js
+class App extends Component {
+
+  constructor() {
+    super()
+    this.state = {
+      count: 0
+    }
+  }
+
+  increment = () => {
+    console.log(`before setState: ${this.state.count}`)
+
+    this.setState({
+      count: this.state.count + 1
+    })
+
+    console.log(`after setState: ${this.state.count}`)
+  }
+
+  render() {
+    return (
+      <div onClick={this.increment}>
+        {this.state.count}
+      </div>
+    )
+  }
+}
+
+// click
+//=> before setState: 0
+//=> after setState: 0)
+// <div>1</div>
+```
+"After setState:" should have given "1" instead returned "0". Because of asyncronicity.
+While component state is a very powerful feature, it should be used as sparingly as possible. 
+State adds (sometimes unnecessary) complexity and can be very easy to lose track of. The more state we introduce in our application, the harder it will be to keep track of all of the changes in our data. 
+Remember: **state is for values that are expected to change during the components life**.
