@@ -119,4 +119,4 @@ While component state is a very powerful feature, it should be used as sparingly
 State adds (sometimes unnecessary) complexity and can be very easy to lose track of. The more state we introduce in our application, the harder it will be to keep track of all of the changes in our data. 
 Remember: **state is for values that are expected to change during the components life**.
 
-##### [flatiron example](https://github.com/AskBid/react-simple-state-lab-online-web-sp-000/blob/solution/src/Cell.js)
+##### [flatiron example - how to use props in constructor()](https://github.com/AskBid/react-simple-state-lab-online-web-sp-000/blob/solution/src/Cell.js)
