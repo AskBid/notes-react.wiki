@@ -120,3 +120,119 @@ State adds (sometimes unnecessary) complexity and can be very easy to lose track
 Remember: **state is for values that are expected to change during the components life**.
 
 ##### [flatiron example - how to use props in constructor()](https://github.com/AskBid/react-simple-state-lab-online-web-sp-000/blob/solution/src/Cell.js)
+
+<br>
+
+### Using Callbacks to Pass Information
+In React, props are used to pass information down the component tree, from parents to children.
+In order to propagate information in the opposite direction, we can use callback functions, also passed down as props from parent components to children.
+However, **because these functions are defined in the parent, they will still be in that context if called from a child component**.
+
+This allows the callback to be owned by a different component than the one invoking it. Once invoked, the callback can effect change in the component that owns it, instead of the component that called it.
+
+```js
+//index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import learnSymbol from './data.js'
+import Matrix from './Matrix.js'
+
+ReactDOM.render(<Matrix values={learnSymbol} />, document.getElementById('root'));
+
+
+//Matrix.js
+import React, { Component } from 'react';
+import learnSymbol from './data.js'
+import Cell from './Cell.js'
+import ColorSelector from './ColorSelector.js'
+
+export default class Matrix extends Component {
+
+  constructor() {
+    super()
+    this.state = {
+      selectedColor: '#FFF'
+    }
+  }
+
+  setSelectedColor = (newColor) => {
+    this.setState({
+      selectedColor: newColor
+    })
+  }
+
+  genRow = (vals) => (
+    vals.map((val, idx) => <Cell key={idx} color={val}  selectedColor={this.state.selectedColor} />)
+  )
+
+  genMatrix = () => (
+    this.props.values.map((rowVals, idx) => <div key={idx} className="row">{this.genRow(rowVals)}</div>)
+  )
+
+  render() {
+    return (
+      <div id="app">
+        <ColorSelector setSelectedColor={this.setSelectedColor} />
+        <div id="matrix">
+          {this.genMatrix()}
+        </div>
+      </div>
+    )
+  }
+}
+
+Matrix.defaultProps = {
+  values: learnSymbol
+}
+
+
+//ColorSelector.js
+import React, { Component } from 'react';
+
+export default class ColorSelector extends Component {
+
+  makeColorSwatches = () => (
+    ["#F00", "#F80", "#FF0", "#0F0", "#00F", "#508", "#90D", "#FFF", "#000"].map((str, idx) => {
+      let callback = () => this.props.setSelectedColor(str)
+      return <div onClick={callback} key={idx} className="color-swatch" style={{backgroundColor: str}}/>
+    })
+  )
+
+  render() {
+    return (
+      <div id="colorSelector">
+        {this.makeColorSwatches()}
+      </div>
+    )
+  }
+}
+
+
+//Cell.js
+import React, { Component } from 'react';
+
+export default class Cell extends Component {
+  
+  constructor(props) {
+    super(props)
+    this.state = {
+      color: this.props.color
+    }
+  }
+
+  handleClick = () => {
+    this.setState({
+      color: this.props.selectedColor
+    })
+  }
+  
+  render() {
+    return (
+      <div onClick={this.handleClick} className="cell" style={{backgroundColor: this.state.color}}>
+      </div>
+    )
+  }
+  
+}
+```
