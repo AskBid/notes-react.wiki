@@ -1,5 +1,8 @@
 ###### index
 - [Intro](https://github.com/AskBid/notes-react/wiki/React-Dynamic-Components#intro)
+- [State](https://github.com/AskBid/notes-react/wiki/React-Events#state)
+- [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
+- [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
 
 ### Intro
 
