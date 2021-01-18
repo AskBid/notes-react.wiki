@@ -16,3 +16,5 @@
 - ### [React Events](https://github.com/AskBid/notes-react/wiki/React-Events)
 > - [Intro](https://github.com/AskBid/notes-react/wiki/React-Events#intro)
 > - [State](https://github.com/AskBid/notes-react/wiki/React-Events#state)
+> - [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
+> - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
