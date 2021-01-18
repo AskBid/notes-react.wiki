@@ -81,6 +81,7 @@ class MyComp extends React.Component {
 ```
 We set initial state in the constructor because it runs first for React Component Lifecycle reasons.
 
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 #### `setState()`
 `setState()` sets state asynchronously.
 ```js
@@ -126,6 +127,7 @@ Remember: **state is for values that are expected to change during the component
 
 <br>
 
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 ### Using Callbacks to Pass Information
 In React, props are used to pass information down the component tree, from parents to children.
 In order to propagate information in the opposite direction, we can use callback functions, also passed down as props from parent components to children.
@@ -239,3 +241,4 @@ export default class Cell extends Component {
   
 }
 ```
+`setSelectedColor` is the function that gets passed to the child 1 so that even though launched in `ColorSelector` it will trigger in `Matrix`  where it will set `this.state.selectedColor` that is passed as prop to child 2 (`Cell`) where a `onClick` event will change the Cell `this.state.color` to the `this.props.selectedColor` passed from `Matrix`.
