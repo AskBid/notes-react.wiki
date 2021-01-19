@@ -23,7 +23,7 @@ class Tickler extends React.Component {
 }
 ```
 The handler name is always comprised of on, and the event name itself (i.e. click). These are joined together and camel-cased. As you know, the value of the events are callbacks (either a reference to a function or an inline function). 
-You will commonly see **React component methods defined with arrow functions**. This is because we often want to access the `this` keyword within the methods themselves.
+You will commonly see **React component methods defined with arrow functions**. This is because we often want to access the `this` keyword within the methods themselves. By using an arrow function, we avoid creating a new scope with a different value of this.
 
 component with multiple events:
 ```js
