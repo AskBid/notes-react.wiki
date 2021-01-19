@@ -242,3 +242,15 @@ export default class Cell extends Component {
 }
 ```
 `setSelectedColor` is the function that gets passed to the child 1 so that even though launched in `ColorSelector` it will trigger in `Matrix`  where it will set `this.state.selectedColor` that is passed as prop to child 2 (`Cell`) where a `onClick` event will change the Cell `this.state.color` to the `this.props.selectedColor` passed from `Matrix`.
+
+<br>
+### Input Issue /
+When using tags with not closing tag as `<input>` rather than `<div></div>` do write it with a `/` at the end:
+```js
+<input onKeyUp={this.callback} type="password" name="" id="" />
+```
+if written as this:
+```js
+<input onKeyUp={this.callback} type="password" name="" id="">
+```
+will give error.
