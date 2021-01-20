@@ -405,7 +405,7 @@ This works, but React actually provides a built in solution.
 That function, when called inside `setState` will be passed the component state from when that `setState` was called. This is typically referred to as the **previous state**.
 
 or for a boolean value:
-```
+```js
 ...
 handleClick = () => {
     this.setState(previousState => {
