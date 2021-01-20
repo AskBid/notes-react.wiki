@@ -3,6 +3,7 @@
 - [State](https://github.com/AskBid/notes-react/wiki/React-Events#state)
 - [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
 - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
+- [Accessing `event` Data]()
 
 ### Intro
 
@@ -242,6 +243,30 @@ export default class Cell extends Component {
 }
 ```
 `setSelectedColor` is the function that gets passed to the child 1 so that even though launched in `ColorSelector` it will trigger in `Matrix`  where it will set `this.state.selectedColor` that is passed as prop to child 2 (`Cell`) where a `onClick` event will change the Cell `this.state.color` to the `this.props.selectedColor` passed from `Matrix`.
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
+### Accessing `event` Data and Event Pooling
+not that different from what commonly happens:
+```
+export default class Clicker extends React.Component {
+  
+  handleClick = (event) => {
+    console.log(event.type); // prints 'click'
+  }
+
+  render() {
+    return (
+      <button onClick={this.handleClick}>Click me!</button>
+    );
+  }
+}
+```
+One important thing to know though is **event pooling**.
+If we click the button of our `Clicker` component and then inspect the logged out object in our console, we notice that all properties are `null` again. By the time we inspect the object in our browser, the event object will have already been returned to the pool. This means that we can't access `event` data in an **asynchronous** manner by saving it in the `state`, or running a timeout and then accessing the event again.
+You usually don't need to access your event data in an asynchronous manner like described above, but if you do, there are two options: you either store the data you need in a variable (e.g. `const target = event.target`), or we can make the event persistent by calling that method: `event.persist()`.
+
+
+
 
 <br>
 
