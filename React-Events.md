@@ -3,7 +3,7 @@
 - [State](https://github.com/AskBid/notes-react/wiki/React-Events#state)
 - [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
 - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
-- [Accessing `event` Data]()
+- [Accessing `event` Data and Event Pooling](https://github.com/AskBid/notes-react/wiki/React-Events#accessing-event-data-and-event-pooling)
 
 ### Intro
 
@@ -265,8 +265,74 @@ One important thing to know though is **event pooling**.
 If we click the button of our `Clicker` component and then inspect the logged out object in our console, we notice that all properties are `null` again. By the time we inspect the object in our browser, the event object will have already been returned to the pool. This means that we can't access `event` data in an **asynchronous** manner by saving it in the `state`, or running a timeout and then accessing the event again.
 You usually don't need to access your event data in an asynchronous manner like described above, but if you do, there are two options: you either store the data you need in a variable (e.g. `const target = event.target`), or we can make the event persistent by calling that method: `event.persist()`.
 
+Event pooling means that whenever an event fires, its event data (an object) is sent to the callback. The object is then immediately cleaned up for later use. This is what we mean by 'pooling': the event object is in effect being sent back to the pool for use in a later event. It's something that trips up a lot of people, and you might have run into it yourself when inspecting SyntheticEvent in the browser.
+
+take this code:
+```js
+// index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+
+import DelayedButton from './DelayedButton';
+
+ReactDOM.render(
+  <div>
+    <DelayedButton onDelayedClick={ event => console.log(event) } delay={1500} />
+  </div>,
+  document.getElementById('global')
+);
+
+import React, { Component } from 'react';
 
 
+// DelayedButton.js
+class DelayedButton extends Component {
+	callback = (event) => {
+		// here the event properties are NOT null,
+		// the event isn't yet returned to the pool.
+		setTimeout(() => {
+			// here the event properties are null,
+			// the event is returned to the pool.
+      this.props.onDelayedClick(event);
+    }, this.props.delay);
+	}
+
+	render() {
+		return (<button onClick={this.callback}>DelayedButton</button>)
+	}
+}
+
+export default DelayedButton;
+```
+When `onDelayedClick` will log the event this will have `null` properties because the event is returned to the pool already.
+
+That is why we need to use `event.persist()`
+
+```
+// DelayedButton.js
+import React, { Component } from 'react';
+
+class DelayedButton extends Component {
+	callback = (event) => {
+		// here the event properties are NOT null,
+		// the event isn't yet returned to the pool.
+		event.persist()
+
+		setTimeout(() => {
+			// here the event properties are NOT null,
+			// the event is NOT returned to the pool.
+      this.props.onDelayedClick(event);
+    }, this.props.delay);
+	}
+
+	render() {
+		return (<button onClick={this.callback}>DelayedButton</button>)
+	}
+}
+
+export default DelayedButton;
+```
+Using `DelayedButton` component above the event properties will not be null.
 
 <br>
 
