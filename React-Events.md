@@ -4,6 +4,8 @@
 - [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
 - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
 - [Accessing `event` Data and Event Pooling](https://github.com/AskBid/notes-react/wiki/React-Events#accessing-event-data-and-event-pooling)
+- [Updating State](https://github.com/AskBid/notes-react/wiki/React-Events#updating-state)
+- [Setting state is not synchronous and `previousState`](https://github.com/AskBid/notes-react/wiki/React-Events#setting-state-is-not-synchronous-and-previousState)
 
 ### Intro
 
@@ -247,7 +249,7 @@ export default class Cell extends Component {
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 ### Accessing `event` Data and Event Pooling
 not that different from what commonly happens:
-```
+```js
 export default class Clicker extends React.Component {
   
   handleClick = (event) => {
@@ -308,7 +310,7 @@ When `onDelayedClick` will log the event this will have `null` properties becaus
 
 That is why we need to use `event.persist()`
 
-```
+```js
 // DelayedButton.js
 import React, { Component } from 'react';
 
@@ -333,6 +335,96 @@ class DelayedButton extends Component {
 export default DelayedButton;
 ```
 Using `DelayedButton` component above the event properties will not be null.
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
+### Updating State
+State is only reserved for data that changes in our component and is visible in the UI.
+Instead of directly modifying the state using `this.state`, we use `this.setState()`. This is a function available to all React components that use state, and **allows us to let React know that the component state has changed**. This way the **component knows it should re-render, because its state has changed and its UI will most likely also change**. Using a setter function like this is very performant. While other frameworks like Angular.js use "dirty checking" (continuously checking for changes in an object) to see if a property has changed, React already knows because we use a built-in function to let it know what changes we'd like to make!
+
+To update our state, we use `this.setState()` and pass in an object. This **object will get merged** with the current state. **When the state has been updated, our component re-renders automatically**. Handy!
+```js
+// src/components/ClickityClick.js
+...
+constructor() {
+    super();
+    // Define the initial state:
+    this.state = {
+      hasBeenClicked: false
+    };
+  }
+...
+...
+handleClick = () => {
+  this.setState({
+    hasBeenClicked: true
+  })
+}
+...
+```
+`this.setState()` is a deep merge which means that the merge will happen recursively, leaving any unchanged properties intact.
+#### [How state gets merged](https://github.com/AskBid/react-updating-state-online-web-sp-000#how-state-gets-merged)
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
+### Setting state is not synchronous and `previousState`
+One thing to keep in mind is that setting state is not synchronous. State updates are batched internally and then executed simultaneously whenever React feels it's appropriate. This might result in some unexpected behavior. Going back to our ClickityClick component above, let's log the state after we've set it using `this.setState()`:
+```js
+...
+
+handleClick = () => {
+  this.setState({
+    hasBeenClicked: true
+  })
+  console.log(this.state.hasBeenClicked); // prints false
+}
+...
+```
+If we want to access our new state after it has been updated, **we can optionally add a callback as a second argument to the `this.setState()`** function. **This callback will fire once the state has been updated**, ensuring that `this.state` is now the new, shiny updated state. In code:
+
+```js
+...
+handleClick = () => {
+  this.setState({
+    hasBeenClicked: true
+  }, () => console.log(this.state.hasBeenClicked)) // prints true
+}
+...
+```
+As mentioned before, `setState` is not synchronous — in situations where there are many state changes being made, multiple `setState` calls may be grouped together into one update. If we use `this.state` inside a `setState`, it is possible that the values in state are changed by a different `setState` just prior to our `setState`.
+
+One way to deal with this is to handle the logic that involves `this.state` outside of `setState`.
+```js
+handleClick = () => {
+    // when handleClick is called, newCount is set to whatever this.state.count is plus 1 PRIOR to calling this.setState
+    let newCount = this.state.count + 1
+    this.setState({
+      count: newCount
+    })
+  }
+```
+This works, but React actually provides a built in solution.
+That function, when called inside `setState` will be passed the component state from when that `setState` was called. This is typically referred to as the **previous state**.
+
+or for a boolean value:
+```
+...
+handleClick = () => {
+    this.setState(previousState => {
+      return {
+        toggled: !previousState.toggled
+      }
+    })
+  }
+...
+``` 
+
+#### difference between changes in `state` and changes in `props`
+Changes in state and/or props will both trigger a re-render of our React component. However, changes in state can only happen internally due to components changing their own state. Thus, a component can trigger changes in its own state.
+A component cannot change its props. Changes in props can only happen externally, meaning the parent or grandparent component changes the values it passing down to its children.
+
+#### Conclusion
+To recap: Using `setState`, we can update a component's state. We frequently use events to trigger these updates. `setState` is called asynchronously and merges the existing state with whatever object is passed in. We can also pass a function to `setState`, which allows us to write state changes that are based on the existing state values.
+
+Being able to update state can be extremely useful in many situations. We can use state to keep track of incrementing values and toggle-able boolean values. We can also use it to keep track of things like timestamps, user inputs, and in-line style settings. State can store arrays as well, which we now have the ability to update and add to!
 
 <br>
 
