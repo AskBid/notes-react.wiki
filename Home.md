@@ -18,3 +18,7 @@
 > - [State](https://github.com/AskBid/notes-react/wiki/React-Events#state)
 > - [`setState()`](https://github.com/AskBid/notes-react/wiki/React-Events#setstate)
 > - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
+> - [Accessing `event` Data and Event Pooling](https://github.com/AskBid/notes-react/wiki/React-Events#accessing-event-data-and-event-pooling)
+> - [Updating State](https://github.com/AskBid/notes-react/wiki/React-Events#updating-state)
+> - [Nested State - Deep Merge](https://github.com/AskBid/notes-react/wiki/React-Events#nested-state---deep-merge)
+> - [Setting state is not synchronous and `previousState`](https://github.com/AskBid/notes-react/wiki/React-Events#setting-state-is-not-synchronous-and-previousState)
