@@ -403,7 +403,7 @@ handleClick = () => {
 ```
 This works, but React actually provides a built in solution.
 That function, when called inside `setState` will be passed the component state from when that `setState` was called. This is typically referred to as the **previous state**.
-```
+```js
 ...
 handleClick = () => {
     this.setState(previousState => {
