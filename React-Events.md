@@ -368,7 +368,7 @@ handleClick = () => {
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 ### Nested State - Deep Merge
 One super important thing to note is that it only merges things on the first level.
-```
+```js
 // with this state:
 {
   theme: 'blue',
