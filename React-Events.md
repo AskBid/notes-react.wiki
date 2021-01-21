@@ -362,6 +362,51 @@ handleClick = () => {
 ...
 ```
 `this.setState()` is a deep merge which means that the merge will happen recursively, leaving any unchanged properties intact.
+
+#### Nested State - Deep Merge
+One super important thing to note is that it only merges things on the first level.
+```
+// with this state:
+{
+  theme: 'blue',
+  addressInfo: {
+    street: null,
+    number: null,
+    city: null,
+    country: null
+  },
+}
+
+// if you do:
+this.setState({
+  addressInfo: {
+    city: 'New York City'
+  }
+});
+
+//you will get:
+{
+  theme: 'blue',
+  addressInfo: {
+    city: 'New York City',
+  },
+}
+
+//That's why you need a deep merge method to do so:
+this.setState({
+  addressInfo: Object.assign({}, this.state.addressInfo, {
+    city: 'New York City'
+  })
+});
+
+// this is the RECOMMENDED and cleanest deep merge method:
+this.setState({
+  addressInfo: {
+    ...this.state.addressInfo,
+    city: 'New York City'
+  }
+});
+```
 #### [How state gets merged](https://github.com/AskBid/react-updating-state-online-web-sp-000#how-state-gets-merged)
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
