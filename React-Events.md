@@ -5,7 +5,9 @@
 - [Using Callbacks to Pass Information](https://github.com/AskBid/notes-react/wiki/React-Events#using-callbacks-to-pass-information)
 - [Accessing `event` Data and Event Pooling](https://github.com/AskBid/notes-react/wiki/React-Events#accessing-event-data-and-event-pooling)
 - [Updating State](https://github.com/AskBid/notes-react/wiki/React-Events#updating-state)
+- [Nested State - Deep Merge](https://github.com/AskBid/notes-react/wiki/React-Events#nested-state---deep-merge)
 - [Setting state is not synchronous and `previousState`](https://github.com/AskBid/notes-react/wiki/React-Events#setting-state-is-not-synchronous-and-previousState)
+
 
 ### Intro
 
@@ -363,7 +365,8 @@ handleClick = () => {
 ```
 `this.setState()` is a deep merge which means that the merge will happen recursively, leaving any unchanged properties intact.
 
-#### Nested State - Deep Merge
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
+### Nested State - Deep Merge
 One super important thing to note is that it only merges things on the first level.
 ```
 // with this state:
