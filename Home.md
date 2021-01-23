@@ -22,3 +22,8 @@
 > - [Updating State](https://github.com/AskBid/notes-react/wiki/React-Events#updating-state)
 > - [Nested State - Deep Merge](https://github.com/AskBid/notes-react/wiki/React-Events#nested-state---deep-merge)
 > - [Setting state is not synchronous and `previousState`](https://github.com/AskBid/notes-react/wiki/React-Events#setting-state-is-not-synchronous-and-previousState)
+- ### [React Forms](https://github.com/AskBid/notes-react/wiki/React-Forms)
+- [Controlled Form](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form)
+- [Controlled Vs Uncontrolled Components](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-vs-uncontrolled-components)
+- [Controlled Form do not Hold Data](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form-do-not-hold-data)
+- [Abstract the `handleChange` method](https://github.com/AskBid/notes-react/wiki/React-Forms#abstract-the-handlechange-method)
