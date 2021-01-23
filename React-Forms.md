@@ -2,6 +2,8 @@
 - [Controlled Form](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form)
 - [Controlled Vs Uncontrolled Components](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-vs-uncontrolled-components)
 - [Controlled Form do not Hold Data](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form-do-not-hold-data)
+- [Abstract the `handleChange` method](https://github.com/AskBid/notes-react/wiki/React-Forms#abstract-the-handlechange-method)
+
 
 ### Controlled Form
 A **controlled form** is a **form that derives its input values from state**.
@@ -264,6 +266,8 @@ Using a controlled form, whenever our state changes, the component re-renders, r
 
 We can now validate the data the user enters before we set it on the state, allowing us to block any invalid values. If the input is invalid, we simply avoid updating the state, preventing the input from updating. For example, let's say we want to write an input that only takes the numbers 0 through 5.
 
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Forms#index)
 ### Abstract the `handleChange` method
 
 you can abstract the handleMethod to work with each input, avoiding to clutter the component.
