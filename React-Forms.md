@@ -1,6 +1,7 @@
 ###### index
 - [Controlled Form](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form)
 - [Controlled Vs Uncontrolled Components](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-vs-uncontrolled-components)
+- [Controlled Form do not Hold Data](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form-do-not-hold-data)
 
 ### Controlled Form
 A **controlled form** is a **form that derives its input values from state**.
@@ -142,3 +143,227 @@ handleSubmit = event => {
 }
 ```
 If our entire state object is just the controlled form data, we can send the entire object around wherever it needs to go. Not only that, if we expanded our form to have 20 controlled inputs, this handleSubmit doesn't change. It just sends all 20 state values wherever we need them to go upon submission.
+
+##### [up](https://github.com/AskBid/notes-react/wiki/React-Forms#index)
+### Controlled Form do not Hold Data
+When we have a controlled form, the state does not need to be stored in the same component. We could store state in a parent component, instead. `ParentComponent` can maintain all the functions while `Form` just handles the display of JSX:
+```js
+// src/components/ParentComponent
+import React from 'react';
+import Form from './Form'
+
+class ParentComponent extends React.Component {
+  state = {
+    firstName: "",
+    lastName: "",
+  }
+  
+  handleFirstNameChange = event => {
+    this.setState({
+      firstName: event.target.value
+    })
+  }
+
+  handleLastNameChange = event => {
+    this.setState({
+      lastName: event.target.value
+    })
+  }
+
+  render() {
+    return (
+      <Form
+        formData={this.state}
+        handleFirstNameChange={this.handleFirstNameChange}
+        handleLastNameChange={this.handleLastNameChange}
+      />
+    )
+  }
+}
+
+export default ParentComponent;
+```
+Then Form can become:
+```js
+// src/components/Form
+import React from 'react';
+
+class Form extends React.Component {
+  render() {
+    return (
+      <div>
+        <form>
+          <input
+            type="text"
+            onChange={event => this.props.handleFirstNameChange(event)}
+            value={this.props.formData.firstName}
+          />
+          <input
+            type="text"
+            onChange={event => this.props.handleLastNameChange(event)}
+            value={this.props.formData.lastName}
+          />
+        </form>
+      </div>
+    )
+  }
+}
+
+export default Form;
+```
+> NOTE: Submission functionality is omitted here for simplicity.
+With `ParentComponent`, we've moved all the form logic up one level.
+
+Being able to store controlled form data in other components opens some interesting doors for us. We could, for instance, create another component, a sibling of Form, that live displays our form data.
+```js
+// src/components/DisplayData
+import React from 'react';
+
+class DisplayData extends React.Component {
+  render() {
+    return (
+      <div>
+        <h1>{this.props.formData.firstName}</h1>
+        <h1>{this.props.formData.lastName}</h1>
+      </div>
+    )
+  }
+}
+
+export default DisplayData
+```
+And adding it alongside Form (also wrapping both in a div:
+```js
+// src/components/ParentComponent
+import React from 'react';
+import Form from './Form'
+import DisplayData from './DisplayData'
+
+class ParentComponent extends React.Component {
+  ...
+  render() {
+    return (
+      <div>
+        <Form
+          formData={this.state}
+          handleFirstNameChange={this.handleFirstNameChange}
+          handleLastNameChange={this.handleLastNameChange}
+        />
+        <DisplayData formData={this.state} />
+      </div>
+    )
+  }
+}
+...
+```
+
+<img src="https://camo.githubusercontent.com/38681c442cac67cf71a911597ce910f07967190a755ebcb022c61c450b585248/68747470733a2f2f637572726963756c756d2d636f6e74656e742e73332e616d617a6f6e6177732e636f6d2f72656163742f72656163742d666f726d732f496d6167655f32335f466c6f776368617274436f6e74726f6c6c65642e706e67" width=600px)>
+
+Using a controlled component is the preferred way to do things in React — it allows us to keep all component state in the React state, instead of relying on the DOM to retrieve the element's value through its internal state.
+Using a controlled form, whenever our state changes, the component re-renders, rendering the input with the new updated value.
+
+We can now validate the data the user enters before we set it on the state, allowing us to block any invalid values. If the input is invalid, we simply avoid updating the state, preventing the input from updating. For example, let's say we want to write an input that only takes the numbers 0 through 5.
+
+### Abstract the `handleChange` method
+
+you can abstract the handleMethod to work with each input, avoiding to clutter the component.
+```js
+handleChange = event => {
+  this.setState({
+    [event.target.name]: event.target.value
+  })
+}
+```
+
+here is the full code:
+```js
+// src/components/ParentComponent
+import React from 'react';
+import Form from './Form'
+import DisplayData from './DisplayData'
+
+class ParentComponent extends React.Component {
+  state = {
+    firstName: "",
+    lastName: "",
+  }
+  
+  handleChange = event => {
+    this.setState({
+      [event.target.name]: event.target.value
+    })
+  }
+
+  render() {
+    return (
+      <div>
+        <Form
+          formData={this.state}
+          handleChange={this.handleChange}
+        />
+        <DisplayData formData={this.state} />
+      </div>
+    )
+  }
+}
+
+export default ParentComponent;
+
+
+// src/components/Form
+import React from 'react';
+
+class Form extends React.Component {
+  render() {
+    return (
+      <div>
+        <form>
+          <input
+            type="text"
+            name="firstName"
+            onChange={event => this.props.handleChange(event)}
+            value={this.props.formData.firstName}
+          />
+          <input
+            type="text"
+            name="lastName"
+            onChange={event => this.props.handleChange(event)}
+            value={this.props.formData.lastName} />
+        </form>
+      </div>
+    )
+  }
+}
+
+export default Form;
+
+
+// src/components/DisplayData.js
+import React from 'react';
+
+class DisplayData extends React.Component {
+  render() {
+    return (
+      <div>
+        <h1>{this.props.formData.firstName}</h1>
+        <h1>{this.props.formData.lastName}</h1>
+      </div>
+    )
+  }
+}
+
+export default DisplayData
+
+
+// src/index.js
+import React from 'react';
+import ReactDOM from 'react-dom';
+import ParentComponent from './components/ParentComponent';
+
+ReactDOM.render(
+  <div>
+    <ParentComponent/>
+  </div>,
+  document.getElementById('root')
+);
+```
