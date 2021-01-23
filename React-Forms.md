@@ -4,7 +4,6 @@
 - [Controlled Form do not Hold Data](https://github.com/AskBid/notes-react/wiki/React-Forms#controlled-form-do-not-hold-data)
 - [Abstract the `handleChange` method](https://github.com/AskBid/notes-react/wiki/React-Forms#abstract-the-handlechange-method)
 
-
 ### Controlled Form
 A **controlled form** is a **form that derives its input values from state**.
 ```js
@@ -371,3 +370,5 @@ ReactDOM.render(
   document.getElementById('root')
 );
 ```
+
+- [example](https://github.com/AskBid/react-forms-lab-online-web-sp-000/blob/solution/src/components/LoginForm.js)
