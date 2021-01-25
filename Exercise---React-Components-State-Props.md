@@ -1,3 +1,4 @@
+```js
 //fetch library without backend?
 import fetchMock from 'fetch-mock';
 import { getAll, getByType } from './data/pets';
@@ -21,7 +22,7 @@ import './fetch-setup';
 ReactDOM.render(<App />, document.getElementById('root'));
 ```
 [data](https://github.com/learn-co-students/react-props-and-state-lab-online-web-sp-000/blob/solution/src/data/pets.js)
-```
+```js
 //App
 import React from 'react';
 
