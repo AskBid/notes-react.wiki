@@ -85,6 +85,40 @@ class MyComp extends React.Component {
 }
 ```
 We set initial state in the constructor because it runs first for React Component Lifecycle reasons.
+In ES7, it is possible to initialize state by simply doing the following inside of your component.
+```js
+class App extends React.Component {
+  state = {
+    key: "value"
+  }
+}
+```
+as opposed of the most common:
+```js
+class App extends React.Component {
+
+  constructor() {
+    super()
+    this.state = {
+      key: "value"
+    }
+  }
+  
+}
+```
+Note: Bear in mind that we call super so that we can execute the constructor function that is inherited from `React.Component` while adding our own functionality.
+
+It is possible to use the constructor to set an initial state that is dependent upon props like so:
+```js
+constructor(props) {
+  super(props);
+  this.state = {
+    color: props.initialColor
+  };
+}
+//source: https://reactjs.org/docs/react-component.html#constructor
+```
+Note that in contrast to the previous example, we take props as an argument to the constructor. This is because we are making use of the props to set an initial state - if we aren't using props to do this, then we need not include props as an argument to the constructor.
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/React-Events#index)
 #### `setState()`
