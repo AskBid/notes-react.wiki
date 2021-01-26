@@ -53,7 +53,8 @@ componentWillUnmount() {
   clearInterval(this.interval);
 }
 ```
-`clearInterval` isn't other than a function created to get rid of the interval in `this` instance. [clearInterval()](https://www.w3schools.com/jsref/met_win_clearinterval.asp)
+#### `clearInterval` 
+isn't other than a function created to get rid of the interval in `this` instance. [clearInterval()](https://www.w3schools.com/jsref/met_win_clearinterval.asp)
 
 - [exercise mount unmount](https://github.com/AskBid/notes-react/wiki/Exercise-Mount-Unmount)
 - [pancake game example](https://github.com/AskBid/react-component-mounting-and-unmounting-lab-online-web-sp-000/tree/solution/src/components)
@@ -92,3 +93,33 @@ This method isn't used very often, but it is kind of a look back to the update t
   }
 ```
 This method can also be used to interact with the DOM, say by adjusting scroll position.
+
+
+### Ref
+React has provided us a way to get access DOM elements using something called a ref. You can see an example [here]():
+```js
+constructor() {
+  super()
+  this.timer = React.createRef()
+  ...
+}
+
+...
+
+render() {
+  const { time, color, className, logText } = this.state
+  return (
+    <section className="Timer" style={{background: color}} ref={this.timer}>
+    ...
+  )
+}
+```
+notice the instance variable being created in the constructor `this.timer` and consequent `ref` attribute added to a specific JSX element (`<section>`).
+
+Once the component mounts, it is possible to access the DOM node `<section>` using the associated `ref` attribute. To access the DOM using `this.timer`, we just need to write `this.timer` followed by `current`:
+```js
+console.log(this.timer.current);
+//outputs <section class="Timer" ... > ... </section>
+console.log(this.timer.current.style.background);
+//outputs the background color, something like rgb(62, 132, 219)
+```
