@@ -52,5 +52,6 @@ componentWillUnmount() {
   clearInterval(this.interval);
 }
 ```
+`clearInterval` isn't other than a function created to get rid of the interval in `this` instance. [clearInterval()](https://www.w3schools.com/jsref/met_win_clearinterval.asp)
 
 ### Updating in Detail
