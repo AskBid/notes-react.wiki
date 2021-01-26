@@ -32,3 +32,4 @@
 
 #### Examples
 - [Exercise 1 - React Components State Props](https://github.com/AskBid/notes-react/wiki/Exercise---React-Components-State-Props)
+- [Exercise 2 - Mount Unmount](https://github.com/AskBid/notes-react/wiki/Exercise-Mount-Unmount)
