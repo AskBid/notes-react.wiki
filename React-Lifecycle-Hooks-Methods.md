@@ -60,7 +60,7 @@ componentWillUnmount() {
 
 
 ### Updating in Detail
-`static getDerivedStateFromProps(props, state)`
+#### `static getDerivedStateFromProps(props, state)`
 is possible that a parent component has updated and in re-rendering has passed the same props down to its children. In this case, regular components will still be triggered to update.
 This method is for deriving state, meaning you want to modify a component's state based on something in the new props. React's [official advice](https://reactjs.org/blog/2018/06/07/you-probably-dont-need-derived-state.html) is that you probably don't need this, and in many cases where it seems necessary, there is often a better solution.
 <br>
