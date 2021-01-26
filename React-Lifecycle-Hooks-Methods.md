@@ -53,5 +53,6 @@ componentWillUnmount() {
 }
 ```
 `clearInterval` isn't other than a function created to get rid of the interval in `this` instance. [clearInterval()](https://www.w3schools.com/jsref/met_win_clearinterval.asp)
+[exercise mount unmount](https://github.com/AskBid/notes-react/wiki/Exercise-Mount-Unmount)
 
 ### Updating in Detail
