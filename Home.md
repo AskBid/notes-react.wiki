@@ -35,7 +35,7 @@
 > - [ Updating - `render()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#render)
 > - [Updating - `getSnapshotBeforeUpdate(prevProps, prevState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#getsnapshotbeforeupdateprevprops-prevstate)
 > - [Updating - `componentDidUpdate(prevProps, prevState, snapshot)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidupdateprevprops-prevstate-snapshot)
-> - [Unmounting - `componentWillUnmount()` - Unmounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
+> - [Unmounting - `componentWillUnmount()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
 > - [Element Ref](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#ref)
 <br>
 
