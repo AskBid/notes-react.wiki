@@ -1,16 +1,13 @@
 - [Mounting - `static getDerivedStateFromProps(props, state)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefromprops)
 - [Mounting - `componentDidMount()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidmount)
-
 - [Updating - `static getDerivedStateFromProps(props, state)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefrompropsprops-state)
 - [Updating - `shouldComponentUpdate(nextProps, nextState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#shouldcomponentupdatenextprops-nextstate)
 - [ Updating - `render()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#render)
 - [Updating - `getSnapshotBeforeUpdate(prevProps, prevState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#getsnapshotbeforeupdateprevprops-prevstate)
 - [Updating - `componentDidUpdate(prevProps, prevState, snapshot)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidupdateprevprops-prevstate-snapshot)
-
 - [Unmounting - `componentWillUnmount()` - Unmounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
 > - `clearInterval()`
-
--[Element Ref](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#ref)
+- [Element Ref](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#ref)
 
 
 ### React Lifecycle
