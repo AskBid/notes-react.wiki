@@ -1,13 +1,13 @@
-- [`static getDerivedStateFromProps(props, state)` - Mounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefromprops)
-- [`componentDidMount()` - Mounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidmount)
+- [Mounting - `static getDerivedStateFromProps(props, state)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefromprops)
+- [Mounting - `componentDidMount()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidmount)
 
-- [`static getDerivedStateFromProps(props, state)` - Updating](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefrompropsprops-state)
-- [`shouldComponentUpdate(nextProps, nextState)` - Updating](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#shouldcomponentupdatenextprops-nextstate)
-- [`render()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#render)
-- [`getSnapshotBeforeUpdate(prevProps, prevState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#getsnapshotbeforeupdateprevprops-prevstate)
-- [`componentDidUpdate(prevProps, prevState, snapshot)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidupdateprevprops-prevstate-snapshot)
+- [Updating - `static getDerivedStateFromProps(props, state)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#static-getderivedstatefrompropsprops-state)
+- [Updating - `shouldComponentUpdate(nextProps, nextState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#shouldcomponentupdatenextprops-nextstate)
+- [ Updating - `render()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#render)
+- [Updating - `getSnapshotBeforeUpdate(prevProps, prevState)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#getsnapshotbeforeupdateprevprops-prevstate)
+- [Updating - `componentDidUpdate(prevProps, prevState, snapshot)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidupdateprevprops-prevstate-snapshot)
 
-- [`componentWillUnmount()` - Unmounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
+- [Unmounting - `componentWillUnmount()` - Unmounting](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
 > - `clearInterval()`
 
 -[Element Ref](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#ref)
