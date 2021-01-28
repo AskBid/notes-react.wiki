@@ -1,3 +1,5 @@
+[Exercise 3 - `fetch()`](https://github.com/AskBid/react-async-gif-search-lab-online-web-sp-000/tree/solution/src)
+
 Async functions are commonly called after the component mounted. The response is then stored in State.
 ```js
 import React, { Component } from 'react'
