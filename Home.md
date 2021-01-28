@@ -42,3 +42,4 @@
 #### Examples
 - [Exercise 1 - React Components State Props](https://github.com/AskBid/notes-react/wiki/Exercise---React-Components-State-Props)
 - [Exercise 2 - Mount Unmount](https://github.com/AskBid/notes-react/wiki/Exercise-Mount-Unmount)
+- [Exercise 3 - `fetch()`](https://github.com/AskBid/react-async-gif-search-lab-online-web-sp-000/tree/solution/src)
