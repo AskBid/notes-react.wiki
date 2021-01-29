@@ -64,7 +64,7 @@ export default Button
 ```
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/Type-of-Components#index)
-### Container and Presentation Component
+### Container and [Presentation Component](https://github.com/learn-co-curriculum/react-presentation-components)
 These are not different types of components, but instead, are a way of thinking on how to organize a React app.
 
 Presentational components are only concerned with displaying content. They typically don't deal with state, or have a lot of added logic within them. They receive props and display content. The Button component from the functional component section above is a great example of this.
