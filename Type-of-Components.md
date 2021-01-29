@@ -1,6 +1,6 @@
 #### index
-- [Functional Component]()
-- [Container and Presentation Components]()
+- [Functional Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component)
+- [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
 
 
 The main take away here is the difference between class and functional components. Class components are versatile and fully featured components. They can be anything we want them to be. Functional components exchange the class component's bells and whistles for simplicity and a small performance boost.
@@ -63,7 +63,7 @@ const Button = ({ handleClick, text })=> <button style="myButton" onClick={ hand
 export default Button
 ```
 
-##### [up]()
+##### [up](https://github.com/AskBid/notes-react/wiki/Type-of-Components#index)
 ### Container and Presentation Component
 These are not different types of components, but instead, are a way of thinking on how to organize a React app.
 
