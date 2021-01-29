@@ -1,6 +1,7 @@
 #### index
 - [Functional Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component)
 - [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
+- [Functional Component as a Stateless Function](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component-as-a-stateless-function)
 
 
 The main take away here is the difference between class and functional components. Class components are versatile and fully featured components. They can be anything we want them to be. Functional components exchange the class component's bells and whistles for simplicity and a small performance boost.
@@ -62,6 +63,7 @@ const Button = ({ handleClick, text })=> <button style="myButton" onClick={ hand
 
 export default Button
 ```
+> notice the technique to use {key} consist in the objects passed into the function is deconstructed as this `{key1} = {key1: 1, key2: 2} //=> 1`
 
 ##### [up](https://github.com/AskBid/notes-react/wiki/Type-of-Components#index)
 ### Container and [Presentation Component](https://github.com/learn-co-curriculum/react-presentation-components)
