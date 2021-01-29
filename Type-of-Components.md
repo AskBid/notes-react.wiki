@@ -105,3 +105,20 @@ Using this sort of set up, none of the imported components need to have their ow
 Keeping all the more complex logic in one place makes it easier to follow the flow of information. It also keeps many components simpler and free of clutter.
 
 Container components, having to deal with state, are usually class components. Presentational components are most often functional components as they don't need to contain custom methods, relying mainly on props.
+
+Imagine that we've composed the majority of a UI out of these simple presentational components -- all of them almost entirely stateless, all of them designed to do one thing and one thing well: they just receive props from their parent components and render! That's it. They are simple and beautiful and because they aren't doing much, because they are mostly stateless, they have a better chance of remaining blissfully bug free! This is the power and importance of presentational components. They are simple and they just work. So therefore we should strive to use them as much as possible.
+
+### Functional Component as a Stateless Function
+A component that has no state means that our component doesn't even really need to be a JavaScript object of type `Component` at all. It can just be a simple function — one that takes an input and returns a (portion of) the UI.
+```js
+const defaultLimit = 100
+
+const TextField = (props) =>
+  <input
+    className="field field-light"
+    onChange={props.onChange}
+    limit={props.limit || defaultLimit}
+  />;
+```
+With this our application is more predictable -- and here we can see the influence of the principles of functional programming on React -- that this function will always return the same UI output if given the same props. There are no state variables here that could be set to different values at different times that might lead the function to return something that we didn't predict. What we have here, then, is what in functional terms is called a "pure" or "referentially transparent" function.
+[see what makes a function a true pure function](https://github.com/learn-co-curriculum/javascript-pure-functions)
