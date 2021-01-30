@@ -3,6 +3,7 @@
 - [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
 - [Functional Component as a Stateless Function](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component-as-a-stateless-function)
 - [Separating Concerns Using a Container Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#separating-concerns-using-a-container-component)
+- [Fragments](https://github.com/AskBid/notes-react/wiki/Type-of-Components#fragments)
 - [Exercise 4 - Functional Component](https://github.com/AskBid/react-container-components-lab-online-web-sp-000/tree/solution/src/components)
 
 
@@ -224,3 +225,75 @@ class BookListContainer extends React.Component {
 export default BookListContainer;
 ```
 [addendum on components](https://github.com/learn-co-curriculum/react-container-components#addendum-on-container-components)
+
+##### [up](https://github.com/AskBid/notes-react/wiki/Type-of-Components#index)
+### [Fragments](https://github.com/learn-co-curriculum/react-fragments)
+```js
+class ChildComponent extends Component {
+  render() {
+    return (
+      <div>
+        <p>Hey, I am a child</p>
+        <p>My name is child component</p>
+      </div>
+    )
+  }
+}
+
+class ParentComponent extends Component {
+  render() {
+    return (
+      <div className="parent">
+        <ChildComponent />
+        <ChildComponent />
+      </div>
+    )
+  }
+```
+results in:
+```html
+<div class="parent">
+  <div>
+    <p>Hey, I am a child</p>
+    <p>My name is child component</p>
+  </div>
+  <div>
+    <p>Hey, I am a child</p>
+    <p>My name is child component</p>
+  </div>
+</div>
+```
+but we can use `React.Fragment`
+```js
+class ChildComponent extends Component {
+  render() {
+    //The wrapping 'div' here has been replaced with a React fragment
+    return (
+      <>
+        <p>Hey, I am a child</p>
+        <p>My name is child component</p>
+      </>
+    )
+  }
+}
+
+class ParentComponent extends Component {
+  render() {
+    return (
+      <div>
+        <ChildComponent />
+        <ChildComponent />
+      </div>
+    )
+  }
+}
+```
+results in:
+```html
+<div>
+    <p>Hey, I am a child</p>
+    <p>My name is child component</p>
+    <p>Hey, I am a child</p>
+    <p>My name is child component</p>
+</div>
+```
