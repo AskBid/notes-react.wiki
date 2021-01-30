@@ -42,9 +42,12 @@
 > - [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
 > - [Functional Component as a Stateless Function](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component-as-a-stateless-function)
 > - [Separating Concerns Using a Container Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#separating-concerns-using-a-container-component)
+> - [Exercise 4 - Functional Component](https://github.com/AskBid/react-container-components-lab-online-web-sp-000/tree/solution/src/components)
+
 <br>
 
 #### Examples
 - [Exercise 1 - React Components State Props](https://github.com/AskBid/notes-react/wiki/Exercise---React-Components-State-Props)
 - [Exercise 2 - Mount Unmount](https://github.com/AskBid/notes-react/wiki/Exercise-Mount-Unmount)
 - [Exercise 3 - `fetch()`](https://github.com/AskBid/react-async-gif-search-lab-online-web-sp-000/tree/solution/src)
+- [Exercise 4 - Functional Component](https://github.com/AskBid/react-container-components-lab-online-web-sp-000/tree/solution/src/components)
