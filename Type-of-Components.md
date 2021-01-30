@@ -3,6 +3,7 @@
 - [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
 - [Functional Component as a Stateless Function](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component-as-a-stateless-function)
 - [Separating Concerns Using a Container Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#separating-concerns-using-a-container-component)
+- [Exercise 4 - Functional Component](https://github.com/AskBid/react-container-components-lab-online-web-sp-000/tree/solution/src/components)
 
 
 The main take away here is the difference between class and functional components. Class components are versatile and fully featured components. They can be anything we want them to be. Functional components exchange the class component's bells and whistles for simplicity and a small performance boost.
