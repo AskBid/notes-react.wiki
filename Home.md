@@ -37,6 +37,11 @@
 > - [Updating - `componentDidUpdate(prevProps, prevState, snapshot)`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentdidupdateprevprops-prevstate-snapshot)
 > - [Unmounting - `componentWillUnmount()`](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#componentwillunmount)
 > - [Element Ref](https://github.com/AskBid/notes-react/wiki/React-Lifecycle-Hooks-Methods#ref)
+- ### [Type of Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components)
+- [Functional Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component)
+- [Container and Presentation Components](https://github.com/AskBid/notes-react/wiki/Type-of-Components#container-and-presentation-component)
+- [Functional Component as a Stateless Function](https://github.com/AskBid/notes-react/wiki/Type-of-Components#functional-component-as-a-stateless-function)
+- [Separating Concerns Using a Container Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#separating-concerns-using-a-container-component)
 <br>
 
 #### Examples
