@@ -1,4 +1,6 @@
 ##### index
+- [Client Side Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#client-side-routing)
+- [Nested Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#nested-routing)
 
 ### [Client Side Routing](https://github.com/learn-co-curriculum/react-introduction-to-react-router#client-side-routing)
 In React we will likely be building an SPA, or Single Page Application. This means we won't require multiple pages to be loaded from the server, just the original GET request with our initial HTML, CSS and JS files. This requires us to figure out how to make the experience of Client-Side routing work to our advantage.
