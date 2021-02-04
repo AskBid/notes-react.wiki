@@ -65,5 +65,6 @@ Say, for instance, you have an app with many components, each coloured a shade o
 React's diffing algorithm is designed to identify changes between what the current DOM looks like and what it will look like (the current and workInProgress trees). Based on the changes it identifies, different DOM updates will be performed to avoid rebuilding unnecessarily.
 
 [detailed explanation](https://reactjs.org/docs/reconciliation.html)
+
 [article](https://medium.com/react-in-depth/inside-fiber-in-depth-overview-of-the-new-reconciliation-algorithm-in-react-e1c04700ef6e)
 
