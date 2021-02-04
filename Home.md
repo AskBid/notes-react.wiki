@@ -44,6 +44,9 @@
 > - [Separating Concerns Using a Container Component](https://github.com/AskBid/notes-react/wiki/Type-of-Components#separating-concerns-using-a-container-component)
 > - [Fragments](https://github.com/AskBid/notes-react/wiki/Type-of-Components#fragments)
 > - [Exercise 4 - Functional Component](https://github.com/AskBid/react-container-components-lab-online-web-sp-000/tree/solution/src/components)
+- ### React Routing
+> - [Client Side Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#client-side-routing)
+> - [Nested Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#nested-routing)
 
 <br>
 
