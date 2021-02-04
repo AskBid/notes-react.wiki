@@ -47,7 +47,7 @@
 - ### React Routing
 > - [Client Side Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#client-side-routing)
 > - [Nested Routing](https://github.com/AskBid/notes-react/wiki/React-Routes#nested-routing)
-- ### (Other)[https://github.com/AskBid/notes-react/wiki/React-Shell-Commands]
+- ### [Other](https://github.com/AskBid/notes-react/wiki/React-Shell-Commands)
 <br>
 
 #### Examples
