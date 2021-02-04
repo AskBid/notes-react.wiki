@@ -21,3 +21,13 @@ If you need some specific package. We can install packages by running `npm insta
 
 ### npm init
 Since `npm` relies on a `package.json` file, it has a built in command to build `package.json` files. Running `npm init` on the command line will begin a series of prompts, asking about specific content to include in the file. At the end, it will create a file or edit an existing `package.json` file. Very handy when you are creating your own projects from scratch!
+
+### `npx` and `create-react-app`
+```
+npm install -g npm
+```
+This will make sure you have the newest version of Node Package Manager. It will also give us access to `npx`.
+with npx, we can provide a node package name as an argument and use remote node packages as though they were installed with `npm`.
+```
+npx create-react-app <your_app_name>
+```
